@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de Emergencia — Atrapamiento en Torno</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+  --red:#C8302A; --red-light:#FCEEED; --red-mid:#E8514A;
+  --teal:#0F6E56; --teal-light:#E1F5EE; --teal-mid:#1D9E75;
+  --amber:#854F0B; --amber-light:#FAEEDA; --amber-mid:#EF9F27;
+  --blue:#185FA5; --blue-light:#E6F1FB; --blue-mid:#378ADD;
+  --purple:#534AB7; --purple-light:#EEEDFE;
+  --ink:#1A1A1A; --ink-2:#3D3D3D; --ink-3:#6B6B6B;
+  --border:#E2E2E2; --bg:#F7F6F3; --surface:#FFFFFF;
+  --font-display:'Space Grotesk',sans-serif;
+  --font-body:'Inter',sans-serif;
+  --nav-h:56px;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6;min-width:0;overflow-x:hidden}
+
+/* ── HERO ── */
+.hero{background:var(--ink);color:#fff;padding:clamp(32px,6vw,60px) clamp(16px,5vw,40px) clamp(28px,5vw,48px);text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:260px;height:260px;border-radius:50%;background:var(--red);opacity:.12;pointer-events:none}
+.hero-badge{display:inline-block;background:var(--red);color:#fff;font-family:var(--font-display);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 14px;border-radius:20px;margin-bottom:16px}
+.hero h1{font-family:var(--font-display);font-size:clamp(22px,5vw,44px);font-weight:700;line-height:1.15;margin-bottom:12px}
+.hero h1 span{color:var(--red-mid)}
+.hero p{font-size:clamp(13px,2vw,15px);color:rgba(255,255,255,.65);max-width:520px;margin:0 auto 28px}
+.hero-stats{display:flex;justify-content:center;gap:clamp(16px,4vw,40px);flex-wrap:wrap}
+.hero-stat span{display:block;font-family:var(--font-display);font-size:clamp(20px,4vw,28px);font-weight:700;color:#fff}
+.hero-stat small{font-size:11px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.05em}
+
+/* ── NAV desktop ── */
+.nav-wrap{position:sticky;top:0;z-index:100;background:var(--surface);border-bottom:1.5px solid var(--border)}
+.nav{display:flex;max-width:960px;margin:0 auto;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav-btn{flex:0 0 auto;padding:14px 12px 11px;border:none;background:none;font-family:var(--font-body);font-size:11.5px;color:var(--ink-3);cursor:pointer;border-bottom:3px solid transparent;transition:color .2s,border-color .2s;display:flex;flex-direction:column;align-items:center;gap:3px;white-space:nowrap;min-width:72px}
+.nav-btn .nav-icon{font-size:17px}
+.nav-btn.active{color:var(--red);border-bottom-color:var(--red);font-weight:600}
+.nav-btn:hover:not(.active){color:var(--ink);background:var(--bg)}
+
+/* ── MOBILE NAV — bottom bar ── */
+@media(max-width:640px){
+  .nav-wrap{position:fixed;top:auto;bottom:0;left:0;right:0;border-bottom:none;border-top:1.5px solid var(--border);z-index:200;background:var(--surface)}
+  .nav{justify-content:space-around}
+  .nav-btn{font-size:10px;padding:8px 4px 6px;min-width:0;flex:1}
+  .nav-btn .nav-icon{font-size:19px}
+  body{padding-bottom:calc(var(--nav-h) + 8px)}
+  .hero{padding-top:28px}
+}
+
+/* ── SECTIONS ── */
+.section{display:none;max-width:960px;margin:0 auto;padding:clamp(20px,4vw,36px) clamp(14px,4vw,28px) 64px}
+.section.active{display:block}
+.section-title{font-family:var(--font-display);font-size:clamp(18px,3vw,22px);font-weight:700;margin-bottom:6px}
+.section-sub{font-size:13.5px;color:var(--ink-3);margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid var(--border);line-height:1.6}
+
+/* ── CARDS ── */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:14px}
+.card-head{padding:12px 16px;background:var(--bg);border-bottom:1px solid var(--border);font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3);display:flex;align-items:center;gap:7px}
+.card-body{padding:14px 16px}
+.card-body p,.card-body li{font-size:13.5px;color:var(--ink-2);line-height:1.65}
+.card-body ul{padding-left:16px;display:flex;flex-direction:column;gap:5px}
+
+/* ── BOXES ── */
+.box{border-radius:8px;padding:11px 14px;margin:10px 0}
+.box p,.box li{font-size:13.5px;line-height:1.6}
+.box.red{background:var(--red-light);border-left:3px solid var(--red)} .box.red p{color:#7B1A16}
+.box.teal{background:var(--teal-light);border-left:3px solid var(--teal-mid)} .box.teal p,.box.teal li{color:#085041}
+.box.amber{background:var(--amber-light);border-left:3px solid var(--amber-mid)} .box.amber p{color:#5C3208}
+.box.blue{background:var(--blue-light);border-left:3px solid var(--blue-mid)} .box.blue p,.box.blue li{color:#0C3F70}
+.box.quote{background:#F0EEF9;border-left:3px solid var(--purple);font-style:italic} .box.quote p{color:#2E2870}
+
+/* ── TIMELINE ── */
+.timeline{position:relative;padding-left:clamp(24px,5vw,36px)}
+.timeline::before{content:'';position:absolute;left:clamp(10px,3vw,14px);top:18px;bottom:18px;width:2px;background:var(--border)}
+.tl-item{position:relative;margin-bottom:16px}
+.tl-dot{position:absolute;left:clamp(-22px,-4vw,-28px);top:14px;width:13px;height:13px;border-radius:50%;background:var(--red);border:3px solid var(--surface);box-shadow:0 0 0 2px var(--red)}
+.tl-item.ok .tl-dot{background:var(--teal-mid);box-shadow:0 0 0 2px var(--teal-mid)}
+.tl-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px;cursor:pointer;transition:box-shadow .15s}
+.tl-card:hover{box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.tl-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tl-card-head h3{font-size:clamp(13px,2vw,14px);font-weight:600;color:var(--ink);flex:1;min-width:0}
+.tl-pill{font-size:10.5px;padding:2px 9px;border-radius:20px;white-space:nowrap;flex-shrink:0;align-self:flex-start}
+.pill-red{background:var(--red-light);color:var(--red)}
+.pill-teal{background:var(--teal-light);color:var(--teal)}
+.pill-amber{background:var(--amber-light);color:var(--amber)}
+.pill-blue{background:var(--blue-light);color:var(--blue)}
+.pill-purple{background:var(--purple-light);color:var(--purple)}
+.tl-meta{font-size:11.5px;color:var(--ink-3);margin-top:4px;display:flex;justify-content:space-between;align-items:center}
+.tl-expand{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.tl-expand.open{display:block}
+.tl-expand p,.tl-expand li{font-size:13px;color:var(--ink-2);line-height:1.65}
+.tl-expand ul{padding-left:16px;display:flex;flex-direction:column;gap:4px;margin-top:5px}
+.lbl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px}
+.chevron{font-size:13px;color:var(--ink-3);transition:transform .2s;display:inline-block}
+.chevron.open{transform:rotate(180deg)}
+
+/* ── XABCDE ── */
+.xabcde-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.x-card{border-radius:12px;padding:14px;border:1px solid transparent}
+.x-card.X{background:#FFF0EF;border-color:#FBCAC8}
+.x-card.A{background:var(--blue-light);border-color:#B5D4F4}
+.x-card.B{background:var(--teal-light);border-color:#9FE1CB}
+.x-card.C{background:var(--amber-light);border-color:#FAC775}
+.x-card.D{background:var(--purple-light);border-color:#CECBF6}
+.x-card.E{background:#EAF3DE;border-color:#C0DD97}
+.x-letter{font-family:var(--font-display);font-size:28px;font-weight:700;margin-bottom:3px}
+.x-card.X .x-letter{color:#A32D2D} .x-card.A .x-letter{color:#185FA5}
+.x-card.B .x-letter{color:#0F6E56} .x-card.C .x-letter{color:#854F0B}
+.x-card.D .x-letter{color:#534AB7} .x-card.E .x-letter{color:#3B6D11}
+.x-card h3{font-size:12.5px;font-weight:600;color:var(--ink);margin-bottom:3px}
+.x-card .x-time{font-size:11px;font-weight:600;color:var(--red);margin-bottom:8px;display:block}
+.x-card p,.x-card li{font-size:12.5px;color:var(--ink-2);line-height:1.55}
+.x-card ul{padding-left:15px;margin-top:4px;display:flex;flex-direction:column;gap:3px}
+
+/* ── SAMPLE ── */
+.sample-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:11px}
+.sample-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:13px}
+.sample-letter{font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--red);margin-bottom:2px}
+.sample-card h4{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:3px}
+.sample-card p{font-size:12.5px;color:var(--ink-2);line-height:1.5}
+
+/* ── CAPACITACIÓN ── */
+.cap-grid{display:flex;flex-direction:column;gap:14px}
+.cap-block{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.cap-block-head{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;transition:background .15s;flex-wrap:nowrap}
+.cap-block-head:hover{background:var(--bg)}
+.cap-num{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:14px;font-weight:700;flex-shrink:0}
+.num-1{background:var(--red-light);color:var(--red)}
+.num-2{background:var(--teal-light);color:var(--teal)}
+.num-3{background:#FFF0EF;color:#A32D2D}
+.num-4{background:var(--purple-light);color:var(--purple)}
+.num-5{background:#EAF3DE;color:#3B6D11}
+.cap-block-head h3{font-size:clamp(13px,2vw,15px);font-weight:600;color:var(--ink);flex:1;min-width:0}
+.cap-time{font-size:11.5px;color:var(--ink-3);white-space:nowrap;flex-shrink:0}
+.cap-body{display:none;padding:0 16px 16px;border-top:1px solid var(--border)}
+.cap-body.open{display:block}
+.cap-sub-tabs{display:flex;gap:5px;padding:12px 0 8px;flex-wrap:wrap}
+.cap-stab{font-size:11.5px;padding:4px 11px;border:1px solid var(--border);border-radius:20px;background:none;color:var(--ink-3);cursor:pointer;transition:all .15s}
+.cap-stab.on{background:var(--red);color:#fff;border-color:var(--red)}
+.cap-panel{display:none} .cap-panel.on{display:block}
+
+/* ── CINEMÁTICA ── */
+.cin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:13px}
+.cin-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.cin-header{padding:11px 14px;display:flex;align-items:center;gap:10px}
+.cin-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.cin-card h3{font-size:13px;font-weight:600;color:var(--ink)}
+.cin-card p{font-size:12.5px;color:var(--ink-2);line-height:1.55;padding:0 14px 12px;flex:1}
+.cin-card .cin-regla{font-size:11.5px;font-weight:600;padding:6px 12px;margin-top:auto}
+
+/* ── EQUIPO ── */
+.equipo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:11px}
+.equipo-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:13px 15px}
+.equipo-card h4{font-size:12.5px;font-weight:600;color:var(--ink);margin-bottom:7px;display:flex;align-items:center;gap:6px}
+.equipo-card ul{font-size:12.5px;color:var(--ink-2);padding-left:15px;display:flex;flex-direction:column;gap:3px}
+
+/* ── CHECKLIST ── */
+.cl-list{display:flex;flex-direction:column;gap:7px}
+.cl-item{display:flex;align-items:flex-start;gap:11px;padding:10px 13px;background:var(--surface);border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:background .15s}
+.cl-item:hover{background:var(--bg)}
+.cl-item input{width:16px;height:16px;accent-color:var(--teal-mid);flex-shrink:0;margin-top:2px;cursor:pointer}
+.cl-item label{font-size:13px;color:var(--ink-2);line-height:1.5;cursor:pointer;flex:1}
+.cl-item.done label{text-decoration:line-through;color:var(--ink-3)}
+.cl-progress{font-size:13px;color:var(--ink-3);margin-bottom:12px}
+.cl-progress strong{color:var(--teal)}
+
+/* ── FAQ ── */
+.faq-list{display:flex;flex-direction:column;gap:8px}
+.faq-item{border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:var(--surface);border:none;padding:13px 15px;cursor:pointer;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;transition:background .15s}
+.faq-q:hover{background:var(--bg)}
+.faq-q span{font-size:13.5px;font-weight:500;color:var(--ink);line-height:1.4;flex:1}
+.faq-q .faq-chevron{font-size:13px;color:var(--ink-3);flex-shrink:0;margin-top:3px;transition:transform .2s}
+.faq-q.open .faq-chevron{transform:rotate(180deg)}
+.faq-a{display:none;padding:12px 15px;border-top:1px solid var(--border);background:var(--bg)}
+.faq-a p,.faq-a li{font-size:13px;color:var(--ink-2);line-height:1.65}
+.faq-a ul{padding-left:16px;margin-top:7px;display:flex;flex-direction:column;gap:4px}
+.faq-tag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:20px;margin-bottom:7px}
+.ft-red{background:var(--red-light);color:var(--red)}
+.ft-teal{background:var(--teal-light);color:var(--teal)}
+.ft-blue{background:var(--blue-light);color:var(--blue)}
+.ft-amber{background:var(--amber-light);color:var(--amber)}
+
+/* ── MISC ── */
+.divider{border:none;border-top:1px solid var(--border);margin:20px 0}
+footer{background:var(--ink);color:rgba(255,255,255,.5);text-align:center;padding:24px 20px;font-size:12px}
+footer strong{color:rgba(255,255,255,.9)}
+
+/* ── TOUCH TARGETS ── */
+@media(hover:none){
+  .tl-card,.faq-q,.cap-block-head,.cl-item{-webkit-tap-highlight-color:rgba(0,0,0,.04)}
+}
+
+/* ── PRINT ── */
+@media print{
+  .nav-wrap{display:none}
+  .section{display:block!important;padding:12px 0}
+  .section-title{font-size:16px}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">&#9888; Emergencia Industrial</div>
+  <h1>Atrapamiento en <span>Torno</span><br>Protocolo Completo</h1>
+  <p>Guía interactiva de capacitación en primeros auxilios industriales para primeros respondientes</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><span>5</span><small>Bloques cap.</small></div>
+    <div class="hero-stat"><span>XABCDE</span><small>Evaluación</small></div>
+    <div class="hero-stat"><span>&lt;3 min</span><small>Hemorragia crítica</small></div>
+    <div class="hero-stat"><span>SAMPLE</span><small>Entrega médica</small></div>
+  </div>
+</div>
+
+<div class="nav-wrap">
+  <nav class="nav" role="navigation" aria-label="Secciones">
+    <button class="nav-btn active" onclick="showSection('cinematica',this)"><span class="nav-icon">&#9654;</span>Cinemática</button>
+    <button class="nav-btn" onclick="showSection('actuacion',this)"><span class="nav-icon">&#9888;</span>Actuación</button>
+    <button class="nav-btn" onclick="showSection('xabcde',this)"><span class="nav-icon">&#10010;</span>XABCDE</button>
+    <button class="nav-btn" onclick="showSection('equipo',this)"><span class="nav-icon">&#9874;</span>Equipo</button>
+    <button class="nav-btn" onclick="showSection('capacitacion',this)"><span class="nav-icon">&#128196;</span>Cap.</button>
+    <button class="nav-btn" onclick="showSection('sample',this)"><span class="nav-icon">&#128203;</span>SAMPLE</button>
+    <button class="nav-btn" onclick="showSection('faq',this)"><span class="nav-icon">&#63;</span>Dudas</button>
+    <button class="nav-btn" onclick="showSection('checklist',this)"><span class="nav-icon">&#10003;</span>Lista</button>
+  </nav>
+</div>
+
+<!-- CINEMÁTICA -->
+<section class="section active" id="s-cinematica">
+  <h2 class="section-title">Cinemática del trauma</h2>
+  <p class="section-sub">Entender y analizar la escena del accidente para anticipar las lesiones posibles antes de evaluarlas. La energía no desaparece: se transfiere al cuerpo.</p>
+  <div class="box blue" style="margin-bottom:18px"><p><strong>Regla central:</strong> el mecanismo de lesión predice el patrón de daño. Analizar cómo, desde dónde y con qué velocidad llegó la energía permite anticipar lesiones aún no visibles y priorizar la evaluación XABCDE.</p></div>
+  <div class="cin-grid">
+    <div class="cin-card">
+      <div class="cin-header"><div class="cin-icon" style="background:var(--red-light)">&#128664;</div><h3>Impacto en vehículo</h3></div>
+      <p>Desaceleración brusca: el cuerpo continúa hacia adelante aunque el vehículo se detenga. Puntos de impacto: rodillas/tablero, tórax/volante, cabeza/parabrisas. Anticipar fractura de fémur, costillas y trauma craneal aunque no haya herida visible.</p>
+      <div class="cin-regla" style="background:var(--red-light);color:var(--red)">&#9888; Sospecha: lesiones múltiples por desaceleración</div>
+    </div>
+    <div class="cin-card">
+      <div class="cin-header"><div class="cin-icon" style="background:var(--blue-light)">&#8645;</div><h3>Latigazo cervical</h3></div>
+      <p>Movimiento en 3 fases: hiperextensión posterior → hiperflexión anterior → rebote. Ocurre en impactos traseros. Aunque no haya dolor inmediato, mantener columna cervical alineada y tratar como lesión hasta descartarla.</p>
+      <div class="cin-regla" style="background:var(--blue-light);color:var(--blue)">&#9998; Mantener cuello alineado siempre</div>
+    </div>
+    <div class="cin-card">
+      <div class="cin-header"><div class="cin-icon" style="background:var(--purple-light)">&#128259;</div><h3>Objeto en espacio cerrado</h3></div>
+      <p>La persona es lanzada dentro de un compartimento que rota. El cuerpo golpea múltiples superficies en secuencia. Cada impacto genera una lesión diferente. Buscar lesiones ocultas en todo el cuerpo.</p>
+      <div class="cin-regla" style="background:var(--purple-light);color:var(--purple)">&#128270; Buscar lesiones en todo el cuerpo</div>
+    </div>
+    <div class="cin-card">
+      <div class="cin-header"><div class="cin-icon" style="background:var(--amber-light)">&#128663;</div><h3>Atropellamiento</h3></div>
+      <p>Al menos 3 impactos: parachoques contra piernas, caída sobre cofre, impacto con pavimento. No asumir que solo hay una zona lesionada porque solo se vio un golpe.</p>
+      <div class="cin-regla" style="background:var(--amber-light);color:var(--amber)">&#9312;&#9313;&#9314; Siempre tres zonas de impacto</div>
+    </div>
+    <div class="cin-card">
+      <div class="cin-header"><div class="cin-icon" style="background:var(--red-light)">&#128165;</div><h3>Onda expansiva</h3></div>
+      <p>La onda de choque impacta el cuerpo de forma concéntrica. Órganos con cavidades de aire (pulmones, oídos, intestinos) son los más vulnerables: se generan lesiones internas sin herida externa.</p>
+      <div class="cin-regla" style="background:var(--red-light);color:var(--red)">&#9888; Lesión interna sin herida visible</div>
+    </div>
+    <div class="cin-card">
+      <div class="cin-header"><div class="cin-icon" style="background:var(--teal-light)">&#8594;</div><h3>Trauma penetrante</h3></div>
+      <p>Baja energía: cavidad permanente pequeña. Alta energía: cavidad temporal mayor por onda de presión lateral, dañando tejidos fuera de la trayectoria. El orificio de entrada no refleja el daño real.</p>
+      <div class="cin-regla" style="background:var(--teal-light);color:var(--teal)">&#128269; La herida visible no refleja el daño real</div>
+    </div>
+    <div class="cin-card" style="border:2px solid var(--red);grid-column:1/-1">
+      <div class="cin-header"><div class="cin-icon" style="background:var(--red-light)">&#9881;</div><h3>Atrapamiento en torno — aplica a este escenario</h3></div>
+      <p>El torno genera energía de <strong>aplastamiento</strong> y <strong>tracción rotacional</strong> simultáneas. Aunque la herida externa parezca pequeña, el mecanismo obliga a sospechar: fractura conminuta, lesión vascular profunda y síndrome de aplastamiento al momento de la liberación.</p>
+      <div class="cin-regla" style="background:var(--red-light);color:var(--red)">&#9888; Sospechar fractura + lesión vascular + síndrome de aplastamiento</div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTUACIÓN -->
+<section class="section" id="s-actuacion">
+  <h2 class="section-title">Orden de actuación</h2>
+  <p class="section-sub">9 pasos en secuencia estricta. Toca cada paso para ver el detalle, el por qué y el error más frecuente.</p>
+  <div class="timeline" id="timeline-root"></div>
+</section>
+
+<!-- XABCDE -->
+<section class="section" id="s-xabcde">
+  <h2 class="section-title">Evaluación primaria XABCDE</h2>
+  <p class="section-sub">El orden no es opcional. Cada letra representa la amenaza a la vida con su ventana de tiempo crítica.</p>
+  <div class="box red" style="margin-bottom:18px"><p><strong>Regla de oro:</strong> si durante cualquier letra detectas un problema, actúa antes de continuar. Nunca sacrifiques X para llegar a D más rápido.</p></div>
+  <div class="xabcde-grid" id="xabcde-root"></div>
+</section>
+
+<!-- EQUIPO -->
+<section class="section" id="s-equipo">
+  <h2 class="section-title">Equipo de emergencia</h2>
+  <p class="section-sub">Todo el material que debe estar disponible antes de iniciar el protocolo. Verificar ubicación y estado en la inspección rutinaria del área.</p>
+  <div class="equipo-grid">
+    <div class="equipo-card"><h4>&#128737; Protección personal</h4><ul><li>Guantes de nitrilo (dobles)</li><li>Gafas de seguridad</li><li>Casco si hay proyecciones</li><li>Chaleco reflectante</li></ul></div>
+    <div class="equipo-card"><h4>&#10010; Primeros auxilios</h4><ul><li>Botiquín completo certificado</li><li>Torniquete CAT o SOFTT-W</li><li>Vendajes compresivos</li><li>Gasas estériles 10x10 y 20x20</li><li>Oxígeno portátil</li></ul></div>
+    <div class="equipo-card"><h4>&#9874; Liberación</h4><ul><li>Tijeras de trauma</li><li>Llaves de ajuste del torno</li><li>Apoyo bomberos/rescate</li><li>Señalización LOCKOUT/TAGOUT</li></ul></div>
+    <div class="equipo-card"><h4>&#127973; Inmovilización</h4><ul><li>Férulas rígidas y blandas</li><li>Collarín cervical (S, M, L)</li><li>Tabla espinal con correas</li><li>Manta de emergencia</li></ul></div>
+    <div class="equipo-card"><h4>&#128293; Control de riesgos</h4><ul><li>Extintor tipo ABC cercano</li><li>Kit de contención de derrames</li><li>Cinta de delimitación</li><li>Linterna táctica</li></ul></div>
+    <div class="equipo-card"><h4>&#128222; Comunicación</h4><ul><li>Radio o teléfono de emergencias</li><li>Lista de números visible</li><li>Hoja SAMPLE pre-impresa</li><li>Marcador permanente</li></ul></div>
+  </div>
+  <hr class="divider">
+  <div class="box amber"><p><strong>Verificación periódica obligatoria:</strong> todo el equipo debe inspeccionarse mensualmente. Los torniquetes caducan, las gasas se humedecen y los extintores pierden presión. Equipo incompleto en emergencia equivale a no tener equipo.</p></div>
+</section>
+
+<!-- CAPACITACIÓN -->
+<section class="section" id="s-capacitacion">
+  <h2 class="section-title">Guía del facilitador — 5 bloques</h2>
+  <p class="section-sub">Orden oficial de la capacitación. Toca cada bloque para ver objetivo, contenido, frases clave y errores comunes.</p>
+  <div class="cap-grid" id="cap-root"></div>
+</section>
+
+<!-- SAMPLE -->
+<section class="section" id="s-sample">
+  <h2 class="section-title">Entrega del paciente — SAMPLE</h2>
+  <p class="section-sub">El reporte SAMPLE es el último acto clínico del primer respondiente. El paramédico tiene segundos para decidir el protocolo. Tu información es única e irrecuperable.</p>
+  <div class="box teal" style="margin-bottom:18px"><p><strong>Dato crítico que nunca puede omitirse:</strong> la hora exacta de colocación del torniquete. Escribirlo con marcador sobre la piel o el torniquete.</p></div>
+  <div class="sample-grid" id="sample-root"></div>
+  <hr class="divider">
+  <div class="card">
+    <div class="card-head">&#127908; Ejemplo de reporte SAMPLE en voz alta</div>
+    <div class="card-body">
+      <div class="box quote"><p>"Me llamo [nombre], soy el primer respondiente. El paciente es trabajador del área de tornos, sexo masculino, aproximadamente 35 años."</p></div>
+      <div class="box quote"><p>"S — Síntomas: dolor intenso en antebrazo derecho escala 8/10, edema visible, limitación de movimiento. Consciente durante todo el evento."</p></div>
+      <div class="box quote"><p>"A — Alergias: no conocidas. M — Medicamentos: refiere tomar metformina. P — Patologías: diabetes tipo 2 controlada."</p></div>
+      <div class="box quote"><p>"L — Última ingesta: almorzó hace aproximadamente 2 horas. E — Eventos: atrapamiento en torno a las 14:22 h. Torniquete CAT colocado a las 14:25 h en tercio proximal del antebrazo. No perdió la conciencia."</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="s-faq">
+  <h2 class="section-title">Preguntas frecuentes</h2>
+  <p class="section-sub">Las dudas más comunes durante la capacitación. Toca cada pregunta para ver la respuesta completa.</p>
+  <div class="faq-list" id="faq-root"></div>
+</section>
+
+<!-- CHECKLIST -->
+<section class="section" id="s-checklist">
+  <h2 class="section-title">Checklist del facilitador</h2>
+  <p class="section-sub">30 puntos de verificación distribuidos por bloque. Marca cada ítem conforme avances en la capacitación.</p>
+  <div id="cl-progress-label" class="cl-progress">Completados: <strong>0 / 30</strong></div>
+  <div class="cl-list" id="checklist-root"></div>
+</section>
+
+<footer><strong>Protocolo de Emergencia Industrial — Atrapamiento en Torno</strong><br>Guía interactiva de capacitación en primeros auxilios · Para uso interno de entrenamiento</footer>
+
+<script>
+const STEPS=[
+  {num:1,title:"Detener la máquina y cortar la energía",pill:"Crítico",pillClass:"pill-red",tiempo:"0–30 seg",
+   que:["Localizar el paro de emergencia (botón rojo) y activarlo.","Dirigirse al tablero eléctrico principal y cortar el suministro al área.","Aplicar LOCKOUT/TAGOUT si está disponible.","Verificar visualmente que el torno ha dejado de girar completamente."],
+   por_que:"Un torno con energía residual puede continuar girando o reactivarse accidentalmente. El riesgo de una segunda víctima (el rescatador) es real. Nada de lo que sigue es seguro si la máquina no está apagada.",
+   error:"No confundir el paro de ciclo con el paro de emergencia. Verificar que la pieza giratoria esté completamente detenida antes de acercarse."},
+  {num:2,title:"Asegurar el área y evaluar riesgos adicionales",pill:"Seguridad",pillClass:"pill-amber",tiempo:"30–90 seg",
+   que:["Pedir a todos que se retiren al menos 5 metros.","Designar a alguien para controlar el acceso al área.","Verificar riesgos secundarios: derrames, olor a quemado, virutas, cables.","Activar la alarma de emergencia interna.","Delegar la llamada a emergencias externas."],
+   por_que:"El pánico colectivo puede generar más víctimas. Los riesgos secundarios pueden lesionar a los rescatadores. Asegurar el área permite trabajar con claridad.",
+   error:"Dejar que el grupo se amontone alrededor del herido. Más personas cerca no acelera el rescate; lo dificulta y aumenta el riesgo de segunda víctima."},
+  {num:3,title:"Acceso y liberación del paciente",pill:"Liberación",pillClass:"pill-blue",tiempo:"1–5 min",
+   que:["Acercarse con calma: 'Estoy aquí, vamos a ayudarte. La máquina está apagada.'","Identificar qué parte del cuerpo está atrapada y cómo.","Si es ropa: cortar la tela con tijeras sin mover la extremidad.","Si es extremidad: girar suavemente en sentido contrario, sin tracción forzada.","Si no es posible liberar: estabilizar, cubrir con manta y esperar rescate técnico.","Nunca mover al paciente mientras siga atrapado."],
+   por_que:"Forzar la liberación puede convertir una fractura en amputación, o activar síndrome de aplastamiento al liberar toxinas de golpe en el torrente sanguíneo.",
+   error:"Exceso de fuerza motivado por urgencia emocional. Si el paciente grita de dolor al intentar liberarlo, detener inmediatamente."},
+  {num:4,title:"Evaluación primaria XABCDE",pill:"Evaluación",pillClass:"pill-blue",tiempo:"2–4 min",
+   que:["X — Revisar hemorragia activa visible. Actuar antes de continuar si la hay.","A — Si responde, vía aérea abierta. Si no: abrir con cuidado cervical.","B — Observar tórax 10 seg: ¿sube y baja? ¿Simétrico? ¿12–20 rpm?","C — Pulso radial. Signos de shock: piel fría, sudoración, confusión, taquicardia.","D — Evaluar AVPU. Preguntar '¿sabes dónde estás? ¿Qué pasó?'","E — Revisar todo el cuerpo. Cubrir con manta al terminar."],
+   por_que:"El XABCDE garantiza que las amenazas a la vida se detectan en orden de urgencia real. Sin este orden, es fácil pasar por alto lo que mata primero.",
+   error:"Saltarse letras o hacerlas en desorden. La evaluación debe ser completa y en ese orden, aunque el paciente parezca estable."},
+  {num:5,title:"Control de hemorragias",pill:"Urgente",pillClass:"pill-red",tiempo:"Inmediato — 3 min",
+   que:["Presión directa: gasa sobre la herida, presionar firme y constante sin soltar.","Si sangra tras 3 min: agregar material encima (no retirar la gasa) y aumentar presión.","Torniquete si: amputación, hemorragia masiva que no cede, zona no compresible.","Colocar 5–7 cm proximal (por encima) de la herida. Apretar hasta detener el sangrado.","Registrar la hora: verbalizarla y escribirla sobre la piel o el torniquete."],
+   por_que:"Una hemorragia masiva puede causar muerte por shock hemorrágico en 3–5 minutos. Es la intervención con el margen de tiempo más crítico.",
+   error:"Torniquete flojo (no detiene el sangrado), demasiado distal (sobre la herida), o sin registrar la hora."},
+  {num:6,title:"Inmovilización de extremidades lesionadas",pill:"Técnica",pillClass:"pill-blue",tiempo:"3–5 min",
+   que:["Evaluar visualmente deformidad o angulación anormal.","No 'acomodar' huesos: inmovilizar en la posición encontrada.","Colocar férula cubriendo la articulación por encima y por debajo de la fractura.","Fijar con vendas dejando los dedos visibles para monitorear circulación.","Si hay sospecha de lesión de columna: no mover hasta tener tabla espinal y collarín.","Verificar estado neurovascular antes y después."],
+   por_que:"Un hueso sin inmovilizar puede lacerar vasos y nervios con cada movimiento. En lesiones de columna, mover incorrectamente puede causar parálisis permanente.",
+   error:"Intentar enderezar la extremidad antes de inmovilizar, o no verificar la circulación distal después."},
+  {num:7,title:"Prevención y manejo del shock",pill:"Paralelo",pillClass:"pill-amber",tiempo:"Desde inicio",
+   que:["Posición supina si no hay sospecha de lesión de columna.","Elevar piernas 20–30 cm si no hay lesiones en extremidades ni columna.","Cubrir con manta de emergencia (lado plateado hacia adentro).","Hablar constantemente con el paciente: nombre, qué está pasando, que ayuda viene.","No dar nada por vía oral aunque el paciente lo solicite.","Monitorear pulso, respiración y conciencia cada 2–3 minutos."],
+   por_que:"El shock puede desarrollarse incluso cuando el sangrado externo ya fue controlado. El frío industrial acelera la hipotermia que empeora la coagulación. La comunicación verbal reduce el cortisol y ayuda a estabilizar la presión.",
+   error:"Dejar al paciente solo mientras se busca equipo, o permitir que se levante porque 'dice que está bien'. El shock puede presentarse con lucidez inicial engañosa."},
+  {num:8,title:"Preparar traslado seguro",pill:"Logística",pillClass:"pill-blue",tiempo:"Coordinación paralela",
+   que:["Coordinar con el comunicador: ¿cuánto falta la ambulancia? ¿Vienen bomberos?","Preparar el acceso para la entrada del equipo de rescate.","Si hay tabla espinal: preparar maniobra de giro en bloque (mínimo 3 personas).","Asegurarse de que el torniquete sea visible para el equipo externo.","Designar un acompañante que lleve el reporte SAMPLE al hospital.","Recopilar datos SAMPLE mientras se espera."],
+   por_que:"El traslado es uno de los momentos de mayor riesgo adicional. Movimientos bruscos o pérdida de información clínica en esos últimos minutos pueden anular el esfuerzo previo.",
+   error:"Trasladar sin apoyo externo si hay sospecha de lesión de columna. Improvisar el traslado puede ser más dañino que esperar."},
+  {num:9,title:"Entrega al servicio médico — reporte SAMPLE",pill:"Transferencia",pillClass:"pill-teal",tiempo:"2–3 min",
+   que:["Presentarse al paramédico: nombre, empresa, rol en la emergencia.","Dar el reporte SAMPLE completo en orden: S-A-M-P-L-E.","Señalar físicamente los puntos de intervención: torniquete, férula, posición.","Informar la hora exacta de colocación del torniquete.","Responder preguntas sin interrumpir las maniobras del paramédico."],
+   por_que:"El paramédico tiene segundos para decidir el protocolo. Un reporte SAMPLE completo puede determinar si el paciente va a quirófano inmediatamente. Tu información en ese momento es única e irrecuperable.",
+   error:"Reporte desorganizado, mezclar lo ocurrido con lo tratado, u omitir la hora del torniquete."}
+];
+
+const XABCDE=[
+  {letter:'X',name:'Exsanguination',subtitle:'Hemorragia masiva',time:'Mata en 3–5 min',
+   desc:'Revisar visualmente si hay hemorragia activa. Si la hay, actuar ANTES de continuar con las demás letras.',
+   acciones:['Presión directa firme sobre la herida con gasa.','Torniquete si: amputación, sangrado masivo, zona no compresible.','Registrar hora de colocación en voz alta y por escrito.','No retirar la gasa aunque se sature — agregar encima.']},
+  {letter:'A',name:'Airway',subtitle:'Vía aérea',time:'Compromiso: 4–6 min',
+   desc:'Si el paciente responde a la voz, la vía aérea está permeable. Si no responde: abrir con cuidado cervical.',
+   acciones:['Hablar: "¿Me escuchas?" — respuesta verbal confirma vía aérea.','Si inconsciente: inclinación cefálica si no hay trauma cervical.','Si hay trauma: maniobra de tracción mandibular.','Aspirar secreciones si hay material en boca.']},
+  {letter:'B',name:'Breathing',subtitle:'Respiración',time:'Evaluar en 10 seg',
+   desc:'Verificar que el aire entra y sale de ambos pulmones. Buscar asimetría torácica que sugiera neumotórax.',
+   acciones:['Ver-Escuchar-Sentir durante 10 segundos.','Normal: 12–20 respiraciones por minuto, simétricas.','Administrar O₂ si está disponible.','Buscar heridas torácicas abiertas y sellarlas.']},
+  {letter:'C',name:'Circulation',subtitle:'Circulación',time:'Evaluar flujo y perfusión',
+   desc:'Control de pulso y detección de signos de shock. El shock compensado puede presentarse con aparente normalidad.',
+   acciones:['Pulso radial: presente y fuerte = bien. Débil y rápido = shock.','Signos de shock: palidez, sudoración fría, confusión, taquicardia.','Si hay paro cardíaco: iniciar RCP 30:2 hasta desfibrilador.','Iniciar posición antishock y manta térmica.']},
+  {letter:'D',name:'Disability',subtitle:'Estado neurológico',time:'Escala AVPU',
+   desc:'Evaluar el nivel de conciencia con la escala AVPU. Verificar pupilas con linterna si está disponible.',
+   acciones:['A — Alerta: despierto y orientado.','V — responde a Voz: solo si se le habla.','P — responde a Dolor: solo con estímulo doloroso.','U — Unresponsive: sin respuesta.','Pupilas: PIRRL — Iguales, Redondas, Reactivas a la Luz.']},
+  {letter:'E',name:'Exposure',subtitle:'Exposición / hipotermia',time:'Lesiones ocultas',
+   desc:'Revisar todo el cuerpo en busca de lesiones que no se ven a simple vista. Cubrir inmediatamente después.',
+   acciones:['Retirar ropa con tijeras de trauma si es necesario.','Revisar dorso, pliegues, cuero cabelludo.','Buscar hemorragias ocultas: abdomen rígido o distendido.','Cubrir con manta aluminizada al terminar la revisión.']}
+];
+
+const SAMPLE_DATA=[
+  {letter:'S',name:'Síntomas',desc:'Dolor, localización, intensidad (escala 1–10), síntomas asociados al momento del accidente y durante la atención.'},
+  {letter:'A',name:'Alergias',desc:'Medicamentos, látex, materiales. Si no se sabe: declarar "alergias desconocidas" explícitamente.'},
+  {letter:'M',name:'Medicamentos',desc:'Fármacos actuales, especialmente anticoagulantes, antihipertensivos o insulina.'},
+  {letter:'P',name:'Patologías previas',desc:'Enfermedades crónicas, cirugías anteriores, condiciones relevantes como diabetes, hipertensión o cardiopatías.'},
+  {letter:'L',name:'Última ingesta',desc:'Hora y tipo de alimento. Crítico para cirujanos que deciden el tipo de anestesia. Estómago lleno = riesgo de broncoaspiración.'},
+  {letter:'E',name:'Eventos previos',desc:'Qué ocurrió, mecanismo del atrapamiento, hora, tiempo transcurrido, todos los tratamientos aplicados y en qué momento.'}
+];
+
+const CAP_BLOCKS=[
+  {num:1,numClass:'num-1',title:'Evaluación de la escena',time:'20–25 min',
+   obj:'Que los participantes entiendan que la escena es el primer paciente. Construye el hábito de detenerse y pensar antes de correr.',
+   logro:'Al terminar: identificar si una escena es segura, decidir cortar la energía antes de acercarse, y reconocer al menos 3 riesgos secundarios.',
+   contenido:['1. Presentar la evaluación de escena (3 min).','2. Dinámica: imagen del área de torno. Grupo identifica riesgos visibles. Anotar en pizarrón (5 min).','3. Regla de la energía: nunca acercarse sin cortar la fuente. Mostrar el interruptor real (3 min).','4. Lockout/tagout: qué es, por qué existe, cómo se hace (3 min).','5. Riesgos secundarios: derrames, virutas, proyecciones, cables (3 min).','6. Pregunta de cierre: ¿qué harías si el torno sigue girando con un compañero atrapado? (5 min).'],
+   frases:['"Antes de dar un paso hacia el herido, necesito que me respondan una sola pregunta: ¿está la máquina apagada?"','"Un rescatador atrapado no ayuda a nadie. La segunda víctima suele ser la que llega corriendo sin pensar."','"El interruptor rojo no es decorativo. ¿Alguien sabe exactamente dónde está el de esta planta? Ahora lo van a buscar."'],
+   errores:['Corren al herido sin cortar la máquina → Detener el ejercicio. Preguntar: "¿Alguien cortó la energía?" Reiniciar desde cero.','Verbalizan "la apago" sin hacerlo físicamente → Exigir que la acción sea visible y completa.','Ignoran riesgos secundarios → Añadir un riesgo sorpresa en el simulacro.']},
+  {num:2,numClass:'num-2',title:'Evaluación del paciente (XABCDE)',time:'25–30 min',
+   obj:'Memorizar el orden XABCDE como automatismo y entender por qué ese orden es la diferencia entre salvar o no una vida.',
+   logro:'Al terminar: recitar y ejecutar XABCDE en orden sin material de apoyo, y explicar por qué X va antes que A.',
+   contenido:['1. Letras en pizarrón. Pedir al grupo que adivine qué significa cada una (3 min).','2. Explicar cada letra con su justificación fisiológica y tiempo de muerte (8 min).','3. Demostración completa en maniquí (5 min).','4. Práctica en parejas: rescatador y paciente. Rotar roles (8 min).','5. Verificación: voluntario ejecuta XABCDE solo. El grupo evalúa (5 min).'],
+   frases:['"¿Por qué X va antes que A? Porque una hemorragia masiva te mata antes de que la falta de vía aérea lo haga."','"No me interesa que lo reciten. Me interesa que lo hagan. Ahora mismo, frente al maniquí."','"Si solo recuerdan una cosa de todo hoy: X-A-B-C-D-E, en ese orden, siempre, sin excepción."'],
+   errores:['Saltarse letras o cambiar el orden → Pausa. Pedir al grupo que identifique el error. Repetir desde donde se perdió.','Verificar respiración sin observar el tórax → Técnica correcta: VES (Ver, Escuchar, Sentir) 10 segundos.','Se olvida de E (exposición) → Recordar: las lesiones ocultas son las que matan después del traslado.']},
+  {num:3,numClass:'num-3',title:'Control de hemorragias',time:'20–25 min',
+   obj:'Saber cuándo usar presión directa y cuándo usar torniquete, y aplicar ambas técnicas correctamente bajo estrés.',
+   logro:'Al terminar: aplicar torniquete en menos de 60 segundos, posicionado 5–7 cm sobre la herida, con tensión suficiente y verbalizando la hora.',
+   contenido:['1. Diferencia entre hemorragia venosa y arterial (3 min).','2. Técnica de presión directa: gasa, presión constante, no retirar, agregar encima (4 min).','3. Cuándo escalar a torniquete: amputación, sangrado masivo, zona no compresible (3 min).','4. Técnica de torniquete paso a paso. Demostración lenta (4 min).','5. Práctica individual con cronómetro visible (8 min).','6. Consecuencias de torniquete flojo y sin hora registrada (3 min).'],
+   frases:['"Una hemorragia masiva puede matar en 3 a 5 minutos. Eso es antes de que llegue cualquier ambulancia."','"Registrar la hora no es un tecnicismo. El cirujano necesita saber cuánto tiempo lleva el torniquete."','"Cuando coloquen el torniquete en el maniquí, imaginen que es su compañero de trabajo."'],
+   errores:['Torniquete demasiado flojo → Verificar que el sangrado cesó. Un torniquete flojo da falsa seguridad.','Colocado sobre la herida en vez de por encima → Analogía: aprietas la manguera, no el chorro.','No registran la hora → Hacer que el siguiente participante pregunte: "¿A qué hora se colocó?"']},
+  {num:4,numClass:'num-4',title:'Práctica: paciente atrapado en torno',time:'30–40 min',
+   obj:'Integrar todo lo aprendido en un simulacro completo y cronometrado bajo condiciones de estrés controlado.',
+   logro:'El grupo ejecuta el protocolo completo sin consultar material, en menos de 8 minutos.',
+   contenido:['1. Briefing previo sin revelar el protocolo. "Están en su turno. Escuchan un golpe y un grito." (5 min).','2. Simulacro ronda 1: equipo de 3–4 personas ejecuta el protocolo completo. Facilitador solo observa (12 min).','3. Retroalimentación: el equipo evalúa primero, luego observadores, luego facilitador (8 min).','4. Simulacro ronda 2: roles rotados, corrigiendo errores identificados (12 min).','5. Cierre de bloque: 3 aprendizajes principales (5 min).'],
+   frases:['"Voy a poner el cronómetro cuando el primer participante mueva un pie. No voy a intervenir."','"Si cometen un error, no paren. En una emergencia real tampoco pueden pausar. Sigan."','"Un protocolo imperfecto ejecutado salva más vidas que uno perfecto paralizado en la mente."'],
+   errores:['El equipo se paraliza, nadie lidera → Introducir la figura del líder de escena.','Todos hablan al mismo tiempo → Enseñar call and confirm: "Cortar energía" → "Energía cortada."','No hablan con el paciente → La comunicación verbal reduce el shock. Recordarlo en retroalimentación.']},
+  {num:5,numClass:'num-5',title:'Entrega del paciente — SAMPLE',time:'15–20 min',
+   obj:'Entender que la emergencia no termina cuando llega la ambulancia. El reporte SAMPLE es el último acto clínico del primer respondiente.',
+   logro:'Cualquier participante da un reporte SAMPLE completo y ordenado en menos de 2 minutos.',
+   contenido:['1. Por qué existe el SAMPLE: el paramédico tiene 30 segundos para decidir protocolo (3 min).','2. Repasar las 6 letras con ejemplos del simulacro anterior (4 min).','3. Demostración: facilitador hace el reporte completo al paramédico actor (3 min).','4. Práctica en parejas: uno reporta, otro hace de paramédico y pregunta (5 min).','5. ¿Qué pasa si falta un dato? ¿Qué nunca puede omitirse? (3 min).','6. Cierre general: resumen, preguntas abiertas, compromisos individuales (5 min).'],
+   frases:['"El paramédico que llega no sabe nada. Tú sí. Ese conocimiento tiene 2 minutos de vida."','"Si no saben un dato, díganlo explícitamente: alergias desconocidas. Eso es mejor que silencio."','"El dato que no pueden olvidar nunca: la hora del torniquete."'],
+   errores:['Reporte desordenado → Usar siempre S-A-M-P-L-E como estructura. Al final: evento y tratamientos.','Omiten la hora del torniquete → El paramédico actor lo pregunta siempre.','Se quedan callados porque faltan datos → Un SAMPLE incompleto honesto es mejor que no dar reporte.']}
+];
+
+const FAQS=[
+  {q:'¿Por qué tengo que cortar la energía antes de acercarme al herido si está sangrando?',tag:'Seguridad',tc:'ft-red',
+   a:'Porque si la máquina tiene energía residual o alguien la reactiva, puedes quedar atrapado tú también. Habrá dos víctimas en lugar de una. Los 20 segundos que tarda cortar la energía no cambian el pronóstico del herido, pero sí pueden salvar tu vida.',
+   bullets:['Energía residual: algunos tornos siguen girando segundos después del paro de ciclo.','Lockout/tagout: si existe en tu empresa, úsalo siempre.','Regla de oro: escena segura primero, paciente después.']},
+  {q:'¿Qué hago si no puedo liberar la extremidad atrapada?',tag:'Liberación',tc:'ft-teal',
+   a:'Estabilizas y esperas. Cubre al paciente con una manta, evalúa sus signos vitales, habla con él constantemente y espera al equipo de rescate técnico (bomberos). No se trata de rendirse: es reconocer los límites de los primeros auxilios.',
+   bullets:['Nunca jales una extremidad atrapada con fuerza.','El síndrome de aplastamiento puede activarse al liberar: el equipo médico debe estar presente.','Tu trabajo: mantener vivo y estable al paciente hasta que llegue quien puede liberarlo.']},
+  {q:'¿Cómo sé si debo usar torniquete o presión directa?',tag:'Hemorragia',tc:'ft-red',
+   a:'Empieza siempre con presión directa. Si tras 3 minutos el sangrado no cede, o hay amputación, o la herida está en zona no compresible, aplica el torniquete. No es el último recurso: es la herramienta correcta para la situación correcta.',
+   bullets:['Presión directa primero: gasa sobre la herida, presión firme, sin soltar.','Torniquete si: amputación, hemorragia que no cede, extremidad no compresible.','Registrar siempre la hora de colocación.']},
+  {q:'¿El orden del XABCDE puede cambiar según la situación?',tag:'Protocolo',tc:'ft-blue',
+   a:'No. El orden refleja la velocidad a la que cada problema mata al paciente. X mata en 3–5 min, A y B en 4–6 min, C en 10–20 min. Alterar el orden puede costar la vida.',
+   bullets:['X antes que todo porque el tiempo de vida es el más corto.','Aprende el mnemónico como automatismo: el estrés bloquea la memoria consciente.','Si durante D el paciente pierde la conciencia, vuelve a verificar A y B inmediatamente.']},
+  {q:'¿Puedo darle agua al paciente si dice que tiene mucha sed?',tag:'Protocolo',tc:'ft-blue',
+   a:'No. La sed extrema es síntoma de shock hemorrágico. Dar agua puede ser letal si el paciente necesita cirugía: el contenido gástrico puede entrar a los pulmones durante la anestesia.',
+   bullets:['Nada por vía oral en ningún momento.','La sed es síntoma de shock: prioriza posición antishock y manta térmica.','Explicar al paciente: "Entiendo que tienes sed, pero no puedo darte agua ahora para protegerte."']},
+  {q:'¿Qué hago si el paciente dice que está bien y quiere levantarse?',tag:'Evaluación',tc:'ft-teal',
+   a:'No lo permitas. En traumatismos severos existe el período de "lucidez engañosa" por efecto de la adrenalina. El colapso hemodinámico posterior puede ser repentino.',
+   bullets:['La lucidez no descarta el shock compensado.','Signos de shock compensado: taquicardia + piel pálida + paciente "bien".','Tu responsabilidad es mantener la seguridad del paciente, no obedecerle.']},
+  {q:'¿Qué pasa si olvido algún dato del SAMPLE en el reporte?',tag:'Entrega',tc:'ft-amber',
+   a:'Di lo que sabes y lo que no sabes explícitamente: "Alergias: desconocidas." Un SAMPLE incompleto honesto es infinitamente mejor que no dar reporte. Lo que no debes hacer es inventar datos.',
+   bullets:['Di siempre lo que sabes y lo que no sabes.','Pide a los compañeros que aporten datos del historial médico.','Dato crítico que no puedes olvidar: hora del torniquete.']},
+  {q:'¿Quién decide cuándo trasladar al paciente?',tag:'Traslado',tc:'ft-amber',
+   a:'Con servicio médico externo en camino, el paramédico toma esa decisión al llegar. Si el servicio tarda más de 20–30 minutos y el paciente se deteriora rápidamente, se puede considerar traslado inmediato manteniendo todas las medidas de inmovilización.',
+   bullets:['Protocolo ideal: esperar al servicio médico.','Excepción: deterioro rápido + retraso significativo.','Si trasladas: mantener todas las medidas activas y comunicación con emergencias durante el trayecto.']}
+];
+
+const CHECKLIST_ITEMS=[
+  '(Bloque 1) Presenté el objetivo del bloque antes de comenzar.',
+  '(Bloque 1) Hice la dinámica de identificación de riesgos con el grupo.',
+  '(Bloque 1) Expliqué la regla de la energía y el lockout/tagout.',
+  '(Bloque 1) Los participantes identificaron la ubicación real del interruptor de emergencia.',
+  '(Bloque 1) Generé discusión de cierre sobre la pregunta del torno en movimiento.',
+  '(Bloque 1) Resolví las dudas antes de pasar al siguiente bloque.',
+  '(Bloque 2) Pregunté al grupo qué significaba cada letra antes de explicar.',
+  '(Bloque 2) Expliqué el tiempo de muerte de cada amenaza (por qué ese orden).',
+  '(Bloque 2) Realicé la demostración completa en maniquí.',
+  '(Bloque 2) Los participantes practicaron en parejas.',
+  '(Bloque 2) Un voluntario ejecutó XABCDE completo frente al grupo.',
+  '(Bloque 2) Todos los participantes pudieron recitar XABCDE sin apoyo visual.',
+  '(Bloque 3) Expliqué la diferencia entre hemorragia venosa y arterial.',
+  '(Bloque 3) Demostré presión directa correctamente (no retirar, agregar encima).',
+  '(Bloque 3) Expliqué cuándo escalar a torniquete.',
+  '(Bloque 3) Demostré técnica completa de torniquete con posición y tensión correctas.',
+  '(Bloque 3) Cada participante practicó torniquete en maniquí con cronómetro visible.',
+  '(Bloque 3) Discutimos consecuencias de torniquete flojo y sin hora registrada.',
+  '(Bloque 4) Configuré el escenario con riesgos secundarios visibles.',
+  '(Bloque 4) Di el briefing sin revelar el protocolo.',
+  '(Bloque 4) No intervine durante el simulacro.',
+  '(Bloque 4) La retroalimentación la inició el equipo, no yo.',
+  '(Bloque 4) Realicé la segunda ronda con roles rotados.',
+  '(Bloque 4) Cerré el bloque con los 3 aprendizajes principales.',
+  '(Bloque 5) Expliqué por qué el SAMPLE es un acto clínico, no un formulario.',
+  '(Bloque 5) Hice la demostración completa al paramédico actor.',
+  '(Bloque 5) Los participantes practicaron con el paramédico haciendo preguntas.',
+  '(Bloque 5) Discutimos qué hacer cuando un dato es desconocido.',
+  '(Bloque 5) Hice el cierre general de la capacitación con preguntas abiertas.',
+  '(Bloque 5) Cada participante verbalizó un compromiso o aprendizaje personal.'
+];
+
+/* ── RENDER TIMELINE ── */
+function buildTimeline(){
+  const root=document.getElementById('timeline-root');
+  STEPS.forEach((s,i)=>{
+    const item=document.createElement('div');
+    item.className='tl-item'+(i===8?' ok':'');
+    item.innerHTML=`<div class="tl-dot"></div>
+      <div class="tl-card" onclick="toggleTL(${i})">
+        <div class="tl-card-head">
+          <h3>${s.num}. ${s.title}</h3>
+          <span class="tl-pill ${s.pillClass}">${s.pill}</span>
+        </div>
+        <div class="tl-meta"><span>&#128336; ${s.tiempo}</span><span class="chevron" id="chev-${i}">&#8964;</span></div>
+        <div class="tl-expand" id="tlx-${i}">
+          <p class="lbl" style="color:var(--ink-3)">Qué hacer</p>
+          <ul>${s.que.map(q=>`<li>${q}</li>`).join('')}</ul>
+          <p class="lbl" style="color:var(--teal);margin-top:12px">Por qué importa</p>
+          <p style="background:var(--teal-light);color:#085041;padding:8px 12px;border-radius:6px;font-size:13px;line-height:1.6">${s.por_que}</p>
+          <p class="lbl" style="color:var(--red);margin-top:10px">Error más frecuente</p>
+          <p style="background:var(--red-light);color:#7B1A16;padding:8px 12px;border-radius:6px;font-size:13px;line-height:1.6">${s.error}</p>
+        </div>
+      </div>`;
+    root.appendChild(item);
+  });
+}
+function toggleTL(i){
+  const el=document.getElementById('tlx-'+i);
+  const ch=document.getElementById('chev-'+i);
+  const open=el.classList.toggle('open');
+  ch.classList.toggle('open',open);
+}
+
+/* ── RENDER XABCDE ── */
+function buildXABCDE(){
+  const root=document.getElementById('xabcde-root');
+  XABCDE.forEach(x=>{
+    const d=document.createElement('div');
+    d.className='x-card '+x.letter;
+    d.innerHTML=`<div class="x-letter">${x.letter}</div>
+      <h3>${x.name} — ${x.subtitle}</h3>
+      <span class="x-time">${x.time}</span>
+      <p>${x.desc}</p>
+      <ul>${x.acciones.map(a=>`<li>${a}</li>`).join('')}</ul>`;
+    root.appendChild(d);
+  });
+}
+
+/* ── RENDER SAMPLE ── */
+function buildSAMPLE(){
+  const root=document.getElementById('sample-root');
+  SAMPLE_DATA.forEach(s=>{
+    const d=document.createElement('div');
+    d.className='sample-card';
+    d.innerHTML=`<div class="sample-letter">${s.letter}</div><h4>${s.name}</h4><p>${s.desc}</p>`;
+    root.appendChild(d);
+  });
+}
+
+/* ── RENDER CAPACITACIÓN ── */
+function buildCap(){
+  const root=document.getElementById('cap-root');
+  CAP_BLOCKS.forEach(b=>{
+    const div=document.createElement('div');
+    div.className='cap-block';
+    div.id='cap-'+b.num;
+    const tabs=['Objetivo','Contenido','Frases clave','Errores comunes'];
+    div.innerHTML=`
+      <div class="cap-block-head" onclick="toggleCap(${b.num})">
+        <div class="cap-num ${b.numClass}">${b.num}</div>
+        <h3>${b.title}</h3>
+        <span class="cap-time">&#128336; ${b.time}</span>
+        <span class="chevron" id="cap-chev-${b.num}">&#8964;</span>
+      </div>
+      <div class="cap-body" id="cap-body-${b.num}">
+        <div class="cap-sub-tabs">
+          ${tabs.map(t=>`<button class="cap-stab ${t==='Objetivo'?'on':''}" onclick="switchCapTab(${b.num},'${t}',this)">${t}</button>`).join('')}
+        </div>
+        <div class="cap-panel on" id="cp-${b.num}-Objetivo">
+          <div class="box teal"><p><strong>Objetivo:</strong> ${b.obj}</p></div>
+          <div class="box blue" style="margin-top:8px"><p><strong>Logro esperado:</strong> ${b.logro}</p></div>
+        </div>
+        <div class="cap-panel" id="cp-${b.num}-Contenido">
+          <ul style="padding-left:16px;display:flex;flex-direction:column;gap:5px;margin-top:4px">
+            ${b.contenido.map(c=>`<li style="font-size:13px;color:var(--ink-2);line-height:1.6">${c}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="cap-panel" id="cp-${b.num}-Frases clave">
+          ${b.frases.map(f=>`<div class="box quote"><p>${f}</p></div>`).join('')}
+        </div>
+        <div class="cap-panel" id="cp-${b.num}-Errores comunes">
+          ${b.errores.map(e=>`<div class="box red"><p>${e}</p></div>`).join('')}
+        </div>
+      </div>`;
+    root.appendChild(div);
+  });
+}
+function toggleCap(n){
+  const body=document.getElementById('cap-body-'+n);
+  const chev=document.getElementById('cap-chev-'+n);
+  const open=body.classList.toggle('open');
+  chev.classList.toggle('open',open);
+}
+function switchCapTab(n,tab,btn){
+  const tabs=['Objetivo','Contenido','Frases clave','Errores comunes'];
+  tabs.forEach(t=>{const p=document.getElementById('cp-'+n+'-'+t);if(p)p.classList.remove('on');});
+  const target=document.getElementById('cp-'+n+'-'+tab);
+  if(target)target.classList.add('on');
+  const parent=document.getElementById('cap-'+n);
+  parent.querySelectorAll('.cap-stab').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+}
+
+/* ── RENDER FAQ ── */
+function buildFAQ(){
+  const root=document.getElementById('faq-root');
+  FAQS.forEach((f,i)=>{
+    const div=document.createElement('div');
+    div.className='faq-item';
+    div.innerHTML=`
+      <button class="faq-q" onclick="toggleFAQ(${i},this)">
+        <span>${f.q}</span><span class="faq-chevron">&#8964;</span>
+      </button>
+      <div class="faq-a" id="fa-${i}">
+        <span class="faq-tag ${f.tc}">${f.tag}</span>
+        <p>${f.a}</p>
+        <ul>${f.bullets.map(b=>`<li>${b}</li>`).join('')}</ul>
+      </div>`;
+    root.appendChild(div);
+  });
+}
+function toggleFAQ(i,btn){
+  const a=document.getElementById('fa-'+i);
+  const open=a.style.display==='block';
+  document.querySelectorAll('.faq-a').forEach(x=>x.style.display='none');
+  document.querySelectorAll('.faq-q').forEach(x=>x.classList.remove('open'));
+  if(!open){a.style.display='block';btn.classList.add('open');}
+}
+
+/* ── RENDER CHECKLIST ── */
+const clState={};
+function buildChecklist(){
+  const root=document.getElementById('checklist-root');
+  CHECKLIST_ITEMS.forEach((item,i)=>{
+    const div=document.createElement('div');
+    div.className='cl-item';
+    div.id='cl-'+i;
+    div.innerHTML=`<input type="checkbox" id="chk-${i}" onchange="toggleCL(${i})"><label for="chk-${i}">${item}</label>`;
+    root.appendChild(div);
+  });
+}
+function toggleCL(i){
+  clState[i]=!clState[i];
+  document.getElementById('cl-'+i).classList.toggle('done',clState[i]);
+  const done=Object.values(clState).filter(Boolean).length;
+  document.getElementById('cl-progress-label').innerHTML=`Completados: <strong>${done} / ${CHECKLIST_ITEMS.length}</strong>`;
+}
+
+/* ── NAV ── */
+function showSection(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('s-'+id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+buildTimeline();buildXABCDE();buildSAMPLE();buildCap();buildFAQ();buildChecklist();
+</script>
+</body>
+</html>
